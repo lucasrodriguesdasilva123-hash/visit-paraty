@@ -218,7 +218,7 @@ em{font-style:italic}a{color:inherit}img{display:block;max-width:100%}
     <div><span class="lbl">Planeje</span><div id="ftB"></div></div>
     <div><span class="lbl">Visit Paraty</span><a href="https://www.instagram.com/visitparatyrj/">Concierge</a><a href="https://www.instagram.com/visitparatyrj/">Parcerias</a><a href="https://www.instagram.com/visitparatyrj/">Imprensa</a></div>
   </div>
-  <p class="cr">Vídeo: “Cidade Antiga de Paraty”, Max Photographer (Pexels). Fotografias via Pexels: Gilberto Olimpio, Gabriel Zachi, Jerson Martins, Kaio Fonseca Mazão, Carolina Ferreira, Andre Manuel, Gezer Amorim, Wallaf De Freitas, Igor Sanches, Lucas Alcântara, Fernando B M, Anderson Alves, Ruca Souza, Fritz CAT, Patrick Tufaniuk, Renata Moraes, Rafael Rodrigues. Trilha: bossa nova original. © Visit Paraty · Paraty, Rio de Janeiro.</p>
+  <p class="cr">Vídeo: “Cidade Antiga de Paraty”, Max Photographer (Pexels). Fotografias via Pexels: Gilberto Olimpio, Gabriel Zachi, Jerson Martins, Kaio Fonseca Mazão, Carolina Ferreira, Andre Manuel, Gezer Amorim, Wallaf De Freitas, Igor Sanches, Lucas Alcântara, Fernando B M, Anderson Alves, Ruca Souza, Fritz CAT, Patrick Tufaniuk, Renata Moraes, Rafael Rodrigues. Trilha: “Bossa Nova Jazz”, HitsLab (Pixabay). © Visit Paraty · Paraty, Rio de Janeiro.</p>
 </div></footer>
 
 <script>
@@ -305,50 +305,15 @@ $('#openMenu').onclick=()=>{ov.classList.add('open');ov.setAttribute('aria-hidde
 $('#closeMenu').onclick=()=>closeMenu();addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('open'))closeMenu()});
 $$('#ovNav a').forEach(a=>a.addEventListener('click',()=>closeMenu(false)));
 
-/* ---------- trilha sonora original: bossa nova (violão de nylon, batida, flauta, aro e escovinha) ---------- */
-let ctx,master,mel,on=false,timer,step=0,next=0,unl;const cache={};
-const S=60/128/2; /* colcheia a 128 bpm */
-const midi=n=>440*Math.pow(2,(n-69)/12);
-function pluckBuf(n,dur,br){const k=n+'_'+br;if(cache[k])return cache[k];const sr=ctx.sampleRate,len=Math.floor(sr*dur),b=ctx.createBuffer(1,len,sr),d=b.getChannelData(0),N=Math.round(sr/midi(n));let pv=0;for(let i=0;i<N;i++){const r=Math.random()*2-1;d[i]=pv=pv*(1-br)+r*br}for(let i=N;i<len;i++)d[i]=.4975*(d[i-N]+(i>N?d[i-N-1]:0));return cache[k]=b}
-function play(n,t,vol,dur,br,pan){const s=ctx.createBufferSource();s.buffer=pluckBuf(n,dur,br);const g=ctx.createGain();g.gain.value=vol;const p=ctx.createStereoPanner?ctx.createStereoPanner():null;s.connect(g);if(p){p.pan.value=pan;g.connect(p);p.connect(master)}else g.connect(master);s.start(t)}
-function noiseHit(t,vol,f,q,len,type){const l=Math.floor(ctx.sampleRate*len),b=ctx.createBuffer(1,l,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<l;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/l,type==='rim'?6:2);const s=ctx.createBufferSource();s.buffer=b;const fl=ctx.createBiquadFilter();fl.type=type==='rim'?'bandpass':'highpass';fl.frequency.value=f;fl.Q.value=q;const g=ctx.createGain();g.gain.value=vol;s.connect(fl);fl.connect(g);g.connect(master);s.start(t)}
-function flute(n,t,dur,vol){const o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),v=ctx.createOscillator(),vg=ctx.createGain(),lp=ctx.createBiquadFilter();o.type='sine';o2.type='triangle';o.frequency.value=o2.frequency.value=midi(n);v.frequency.value=5.2;vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(midi(n)*.006,t+.35);v.connect(vg);vg.connect(o.frequency);vg.connect(o2.frequency);const g2=ctx.createGain();g2.gain.value=.25;o2.connect(g2);g2.connect(lp);o.connect(lp);lp.type='lowpass';lp.frequency.value=2400;lp.connect(g);g.connect(mel);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.07);g.gain.setValueAtTime(vol*.85,t+Math.max(.1,dur-.08));g.gain.linearRampToValueAtTime(0,t+dur+.18);[o,o2,v].forEach(x=>{x.start(t);x.stop(t+dur+.3)})}
-/* 16 compassos: [baixo, quinta, voicing do violão, melodia [colcheia, nota, duração]] */
-const song=[
- [38,45,[53,57,60,64],[[0,76,3],[3,74,2],[5,72,3]]],
- [43,38,[53,59,64],[[0,71,6]]],
- [36,43,[52,55,59,62],[[1,74,2],[3,76,2],[5,79,3]]],
- [45,40,[55,61,65],[[0,77,6]]],
- [38,45,[53,57,60,64],[[0,76,2],[2,77,2],[4,76,2],[6,74,2]]],
- [43,38,[53,59,64],[[0,76,4],[5,74,2]]],
- [40,47,[52,55,59,62],[[0,71,3],[3,74,3]]],
- [45,40,[55,61,64],[[0,73,6]]],
- [38,45,[53,57,60,64],[[1,72,2],[3,74,2],[5,77,3]]],
- [41,36,[53,56,60,62],[[0,80,4],[5,79,2]]],
- [36,43,[52,55,59,62],[[0,79,3],[3,76,2],[5,74,3]]],
- [45,40,[55,59,60,64],[[0,71,6]]],
- [38,45,[53,57,60,64],[[0,72,2],[2,74,2],[4,76,4]]],
- [43,38,[53,56,59,62],[[0,77,3],[3,74,3]]],
- [36,43,[52,55,59,62],[[0,76,8]]],
- [36,43,[52,55,59,62],[]]];
-const batida=[1,0,1,1,0,1,0,1, 0,1,0,1,1,0,1,0]; /* acordes em colcheias, ciclo de 2 compassos */
-const clave=[0,3,6,10,12];
-function tick(){while(next<ctx.currentTime+.2){const bar=Math.floor(step/8),s=step%8,[b,f,ch,m]=song[bar%16],cyc=step%16,round=Math.floor(bar/16);
- const sw=(s%2)*S*.06;const t=next+sw;
- if(s===0)play(b,t,.5,1.1,.28,0);if(s===4)play(f,t,.42,1,.28,0);if(s===7&&bar%2===1)play(song[(bar+1)%16][0],t,.18,.4,.28,0);
- if(batida[cyc])ch.forEach((n,i)=>play(n,t+i*.009,s===0?.15:.12,.9,.55,-.2+i*.13));
- noiseHit(t,s%2?.028:.045,7000,.7,.06,'brush');
- if(clave.includes(cyc))noiseHit(t,.11,1900,6,.035,'rim');
- if(round>0||bar>=2)m.forEach(([at,n,len])=>{if(at===s)flute(n,t,len*S*.95,.085)});
- next+=S;step++}}
-function unlockIOS(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(!unl){const n=8000,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,16000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);unl=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));unl.loop=true}unl.play().catch(()=>{})}
-function startAudio(){unlockIOS();if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=0;const comp=ctx.createDynamicsCompressor();const rev=ctx.createConvolver(),rl=ctx.sampleRate*3.2,ir=ctx.createBuffer(2,rl,ctx.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<rl;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/rl,2.6)}rev.buffer=ir;const wet=ctx.createGain();wet.gain.value=.24;const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=7000;master.connect(lp);lp.connect(comp);lp.connect(rev);mel=ctx.createGain();mel.gain.value=1;mel.connect(master);rev.connect(wet);wet.connect(comp);comp.connect(ctx.destination);
-  const nl=ctx.sampleRate*6,nb=ctx.createBuffer(1,nl,ctx.sampleRate),nd=nb.getChannelData(0);let l=0;for(let i=0;i<nl;i++){l=(l+.02*(Math.random()*2-1))/1.02;nd[i]=l*3.2}const sea=ctx.createBufferSource();sea.buffer=nb;sea.loop=true;const sl=ctx.createBiquadFilter();sl.type='lowpass';sl.frequency.value=700;const sg=ctx.createGain();sg.gain.value=.07;const lfo=ctx.createOscillator();lfo.frequency.value=.09;const lg=ctx.createGain();lg.gain.value=.1;lfo.connect(lg);lg.connect(sg.gain);sea.connect(sl);sl.connect(sg);sg.connect(comp);sea.start();lfo.start()}
- ctx.resume();next=ctx.currentTime+.15;master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.9,ctx.currentTime,1.2);clearInterval(timer);timer=setInterval(tick,30)}
-function stopAudio(){if(!ctx)return;master.gain.setTargetAtTime(0,ctx.currentTime,.4);clearInterval(timer);setTimeout(()=>{if(!on){ctx.suspend();unl&&unl.pause()}},1500)}
+/* ---------- trilha sonora: "Bossa Nova Jazz" (HitsLab, Pixabay Content License) ---------- */
+const MUSIC='https://cdn.pixabay.com/download/audio/2026/11/16/audio_45999a68e8.mp3';
+let au,on=false,fade;
+function ramp(to,ms){clearInterval(fade);const from=au.volume,t0=performance.now();fade=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);au.volume=from+(to-from)*k;if(k>=1){clearInterval(fade);if(to===0)au.pause()}},40)}
+function startAudio(){if(!au){au=new Audio(MUSIC);au.loop=true;au.preload='auto';au.volume=0}au.volume=0;const p=au.play();if(p)p.catch(()=>{on=false;paint()});ramp(.7,1800)}
+function stopAudio(){if(au)ramp(0,700)}
 const paint=()=>{$('#sndI').innerHTML=[0,1,2,3,4].map(i=>`<rect x="${i*4.5+1}" y="${on?3+((i*5)%9):7}" width="1.4" height="${on?13-((i*5)%9):2}" fill="currentColor"/>`).join('');$('#snd').setAttribute('aria-pressed',on);$('#snd').setAttribute('aria-label',on?'Desligar trilha sonora':'Ativar trilha sonora');$('#sndT').textContent=on?'Som ligado':'Som'};
 $('#snd').onclick=()=>{on=!on;try{on?startAudio():stopAudio()}catch(e){on=false}paint()};
-document.addEventListener('visibilitychange',()=>{if(!ctx||!on)return;document.hidden?ctx.suspend():ctx.resume()});
+document.addEventListener('visibilitychange',()=>{if(!au||!on)return;document.hidden?au.pause():au.play().catch(()=>{})});
 paint();route();
 }
 </script>
