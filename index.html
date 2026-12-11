@@ -96,7 +96,7 @@ body{top:0!important}#gt{display:none}font{background:none!important;box-shadow:
 <section class="hero" aria-label="Paraty">
   <div class="tri" aria-hidden="true">
     <video class="m1" muted loop playsinline webkit-playsinline preload="none" data-t="11.4" poster="https://images.pexels.com/photos/31486268/pexels-photo-31486268.jpeg?auto=compress&cs=tinysrgb&w=700"></video>
-    <video class="m2" muted loop playsinline webkit-playsinline autoplay preload="auto" data-t="0" poster="assets/paraty-capa.jpg?v=4"><source media="(max-width:760px)" src="assets/paraty-540.mp4?v=4" type="video/mp4"><source src="assets/paraty-720.mp4?v=4" type="video/mp4"></video>
+    <video class="m2" muted loop playsinline webkit-playsinline autoplay preload="auto" data-t="0" poster="assets/paraty-capa.jpg?v=4"><source media="(max-width:760px)" src="assets/paraty-432.mp4?v=5" type="video/mp4"><source src="assets/paraty-720.mp4?v=4" type="video/mp4"></video>
     <video class="m3" muted loop playsinline webkit-playsinline preload="none" data-t="22.8" poster="https://images.pexels.com/photos/8032854/pexels-photo-8032854.jpeg?auto=compress&cs=tinysrgb&w=700"></video>
   </div>
   <div class="hc">
@@ -325,15 +325,15 @@ $$('#ovNav a').forEach(a=>a.addEventListener('click',()=>closeMenu(false)));
 
 /* ---------- trilha sonora: "Bossa Nova Jazz" (HitsLab, Pixabay Content License) ---------- */
 const MUSIC='https://cdn.pixabay.com/download/audio/2026/11/16/audio_45999a68e8.mp3';
-let au,on=false,fade;
+let au=new Audio(MUSIC),on=false,fade;au.loop=true;au.preload='auto';au.volume=0;
 function ramp(to,ms){clearInterval(fade);const from=au.volume,t0=performance.now();fade=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);au.volume=from+(to-from)*k;if(k>=1){clearInterval(fade);if(to===0)au.pause()}},40)}
-function startAudio(){if(!au){au=new Audio(MUSIC);au.loop=true;au.preload='auto';au.volume=0}au.volume=0;const p=au.play();if(p)p.catch(()=>{on=false;paint()});ramp(.7,1800)}
+function startAudio(){if(!au){au=new Audio(MUSIC);au.loop=true;au.preload='auto';au.volume=0}au.volume=0;const p=au.play();if(p)p.catch(()=>{on=false;paint()});ramp(.7,500)}
 function stopAudio(){if(au)ramp(0,700)}
 let paint=()=>{$('#sndI').innerHTML=[0,1,2,3,4].map(i=>`<rect x="${i*4.5+1}" y="${on?3+((i*5)%9):7}" width="1.4" height="${on?13-((i*5)%9):2}" fill="currentColor"/>`).join('');$('#snd').setAttribute('aria-pressed',on);$('#snd').setAttribute('aria-label',on?'Desligar trilha sonora':'Ativar trilha sonora');$('#sndT').textContent=on?'Som ligado':'Som'};
 let muted=false;
 $('#snd').onclick=()=>{on=!on;muted=!on;try{on?startAudio():stopAudio()}catch(e){on=false}paint()};
 /* música automática: tenta tocar ao abrir; se o navegador bloquear, começa no primeiro toque/clique/tecla */
-const auto=()=>{if(on||muted)return;on=true;if(!au){au=new Audio(MUSIC);au.loop=true;au.preload='auto'}au.volume=0;au.play().then(()=>{ramp(.7,1800);paint();['pointerdown','touchend','keydown'].forEach(ev=>removeEventListener(ev,onGesture,true))}).catch(()=>{on=false;paint()})};
+const auto=()=>{if(on||muted)return;on=true;if(!au){au=new Audio(MUSIC);au.loop=true;au.preload='auto'}au.volume=0;au.play().then(()=>{ramp(.7,500);paint();['pointerdown','touchend','keydown'].forEach(ev=>removeEventListener(ev,onGesture,true))}).catch(()=>{on=false;paint()})};
 /* celular em modo economia de bateria bloqueia autoplay: o vídeo começa no primeiro toque */
 const kick=()=>{if(!home.hidden)vids.forEach(v=>{if(getComputedStyle(v).display!=='none'&&v.paused){v.muted=true;const q=v.play();q&&q.catch(()=>{})}})};
 ['touchstart','pointerdown','scroll'].forEach(ev=>addEventListener(ev,kick,{passive:true}));
