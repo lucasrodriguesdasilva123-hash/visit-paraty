@@ -96,7 +96,7 @@ body{top:0!important}#gt{display:none}font{background:none!important;box-shadow:
 <section class="hero" aria-label="Paraty">
   <div class="tri" aria-hidden="true">
     <video class="m1" muted loop playsinline webkit-playsinline preload="none" data-t="8.5" poster="https://images.pexels.com/photos/31486268/pexels-photo-31486268.jpeg?auto=compress&cs=tinysrgb&w=700"></video>
-    <video class="m2" muted loop playsinline webkit-playsinline autoplay preload="auto" data-t="0" src="https://videos.pexels.com/video-files/28041341/12289809_540_960_30fps.mp4" poster="https://images.pexels.com/photos/8032544/pexels-photo-8032544.jpeg?auto=compress&cs=tinysrgb&w=900"></video>
+    <video class="m2" muted loop playsinline webkit-playsinline autoplay preload="auto" data-t="0" poster="https://images.pexels.com/photos/31486268/pexels-photo-31486268.jpeg?auto=compress&cs=tinysrgb&w=900"><source media="(max-width:760px)" src="https://videos.pexels.com/video-files/28041341/12289808_360_640_30fps.mp4" type="video/mp4"><source src="https://videos.pexels.com/video-files/28041341/12289809_540_960_30fps.mp4" type="video/mp4"></video>
     <video class="m3" muted loop playsinline webkit-playsinline preload="none" data-t="17" poster="https://images.pexels.com/photos/8032854/pexels-photo-8032854.jpeg?auto=compress&cs=tinysrgb&w=700"></video>
   </div>
   <div class="hc">
@@ -313,7 +313,7 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('hashchange'
 
 /* tríptico: no celular só o vídeo central carrega */
 const wide=matchMedia('(min-width:761px)');
-function playVids(){vids.forEach(v=>{if(getComputedStyle(v).display==='none')return;v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');if(!v.src){v.src=VID;v.addEventListener('loadedmetadata',()=>{v.currentTime=+v.dataset.t||0},{once:true})}const p=v.play();p&&p.catch(()=>{})})}
+function playVids(){vids.forEach(v=>{if(getComputedStyle(v).display==='none')return;v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');if(!v.src&&!v.querySelector('source')){v.src=VID;v.addEventListener('loadedmetadata',()=>{v.currentTime=+v.dataset.t||0},{once:true})}const p=v.play();p&&p.catch(()=>{})})}
 wide.addEventListener?wide.addEventListener('change',()=>home.hidden||playVids()):wide.addListener(()=>home.hidden||playVids());
 
 /* menu */

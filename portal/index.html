@@ -288,7 +288,7 @@ $('#pl4').innerHTML=[['car','Como chegar','Rio–Santos, aeroportos e transfer.'
 /* ---------- filme de abertura ---------- */
 const SC=[[8571177,'As ilhas da baía'],[31486268,'O Centro Histórico'],[7742286,'Trindade e suas praias'],[38516343,'Festas e tradições'],[27832664,'Águas esmeralda'],[8032544,'Fim de tarde no cais']];
 const DUR=7000;let cur=0,t0=0,paused=false,raf;
-$('#scenes').innerHTML=SC.map(([id,t],i)=>`<div class="sc${i?'':' on'}" style="--d:${DUR+1400}ms"><img alt="${t}" ${i>1?'loading="lazy"':''} src="${P(id,1920)}"></div>`).join('');
+$('#scenes').innerHTML=SC.map(([id,t],i)=>`<div class="sc${i?'':' on'}" style="--d:${DUR+1400}ms"><img alt="${t}" ${i>1?'loading="lazy"':'fetchpriority="high"'} srcset="${P(id,800)} 800w, ${P(id,1280)} 1280w, ${P(id,1920)} 1920w" sizes="100vw" src="${P(id,1280)}"></div>`).join('');
 $('#prog').innerHTML=SC.map(([,t],i)=>`<button aria-label="Cena ${i+1}: ${t}"><i><b></b></i></button>`).join('');
 const scs=$$('.sc'),bars=$$('#prog b');
 function show(i){cur=(i+SC.length)%SC.length;scs.forEach((s,k)=>{s.classList.toggle('on',k===cur);if(k===cur){const im=s.querySelector('img');im.style.animation='none';im.offsetHeight;im.style.animation=''}});bars.forEach((b,k)=>b.style.width=k<cur?'100%':'0');$('#scn').textContent=SC[cur][1];t0=performance.now()}
