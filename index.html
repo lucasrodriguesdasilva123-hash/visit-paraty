@@ -236,7 +236,7 @@ body{top:0!important}#gt{display:none}font{background:none!important;box-shadow:
 .wv{display:inline-flex;align-items:center;gap:3px;height:18px}.wv i{width:3px;border-radius:2px;background:currentColor;animation:wv 1.1s ease-in-out infinite alternate}
 .wv i:nth-child(1){height:40%}.wv i:nth-child(2){height:90%;animation-delay:.2s}.wv i:nth-child(3){height:60%;animation-delay:.4s}.wv i:nth-child(4){height:30%;animation-delay:.6s}
 @keyframes wv{to{transform:scaleY(.35)}}@keyframes invIn{from{opacity:0;transform:translate(-50%,14px)}}
-.inv{bottom:calc(96px + env(safe-area-inset-bottom));background:rgba(15,20,18,.82);color:#F2EEE8;border:1px solid rgba(255,255,255,.35);font:400 13px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(10px)}@media(max-width:420px){.inv{letter-spacing:.04em;font-size:11.5px;padding:0 14px}}
+@media(min-width:761px){.inv{left:auto!important;right:28px;transform:none!important;animation:none!important;bottom:28px!important}}.inv{bottom:calc(96px + env(safe-area-inset-bottom));background:rgba(15,20,18,.82);color:#F2EEE8;border:1px solid rgba(255,255,255,.35);font:400 13px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(10px)}@media(max-width:420px){.inv{letter-spacing:.04em;font-size:11.5px;padding:0 14px}}
 </style>
 <button class="inv" id="inv" hidden aria-label="Tocar a trilha sonora"><span class="wv" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Toque e ouça a tranquilidade de Paraty</span></button>
 <script>
