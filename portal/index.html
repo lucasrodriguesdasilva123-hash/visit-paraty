@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visit Paraty — o portal oficial do @visitparatyrj</title>
+<meta name="description" content="Portal de turismo de Paraty-RJ: eventos, onde ficar, o que fazer, onde comer e tudo para planejar sua viagem.">
+<meta property="og:image" content="https://images.pexels.com/photos/8571177/pexels-photo-8571177.jpeg?auto=compress&cs=tinysrgb&w=1200">
+<meta name="theme-color" content="#0B3D4C">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.pexels.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: portal de destino — acolhedor, informativo, com acabamento premium.
+   IDEA: a vitrine oficial da cidade, como um portal de convention bureau (referência: Visit Rio).
+   PICTURE: um "filme de abertura" — cenas da cidade em fotos 4K que se movem, com barras de progresso de stories.
+   COLOUR/TYPE: azul-petróleo da baía, branco, ocre das cantarias como acento; DM Serif Display + DM Sans.
+   LAYOUT: grade de portal: destaques, eventos, editorias, parceiros, rodapé completo. */
+:root{--sea:#0B3D4C;--sea2:#11586C;--ochre:#D9962B;--ink:#16232A;--soft:#55646B;--line:#E3E8EA;--bg:#FFFFFF;--mist:#F3F6F7}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,46px)}h3{font-size:22px;line-height:1.2}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{padding:clamp(56px,7vw,96px) 0}
+.kick{display:inline-block;font-size:13px;font-weight:700;color:var(--sea2);margin-bottom:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:6px;font:700 15px "DM Sans",sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.o{background:var(--ochre);color:#1B1408}.btn.s{background:var(--sea);color:#fff}.btn.l{background:transparent;color:var(--sea);box-shadow:inset 0 0 0 1.5px var(--sea)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.more{font-weight:700;color:var(--sea2);text-decoration:none;white-space:nowrap}.more:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== TOPO + MENU (estilo portal) ===== -->
+<style>
+.tb{background:var(--sea);color:#D8E6EA;font-size:13px}
+.tb .wrap{display:flex;justify-content:space-between;align-items:center;min-height:38px;gap:12px}
+.tb a{text-decoration:none;color:#fff}
+@media(max-width:640px){.tb span{display:none}.tb .wrap{justify-content:center}}
+.hd{position:sticky;top:0;z-index:30;background:#fff;box-shadow:0 1px 0 var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:24px;min-height:74px}
+.logo{display:flex;flex-direction:column;text-decoration:none;color:var(--sea);line-height:1}
+.logo b{font:400 28px "DM Serif Display",serif}.logo small{font-size:10px;font-weight:700;letter-spacing:.3em;color:var(--ochre);margin-top:3px}
+.mn{display:flex;gap:2px;margin-left:auto;list-style:none;padding:0;margin-block:0}
+.mn>li{position:relative}
+.mn>li>a{display:block;padding:26px 12px;font-weight:500;font-size:15px;text-decoration:none}
+.mn>li:hover>a,.mn>li:focus-within>a{color:var(--sea2)}
+.dd{position:absolute;top:100%;left:0;min-width:250px;background:#fff;border-top:3px solid var(--ochre);box-shadow:0 18px 40px rgba(11,61,76,.16);padding:10px 0;opacity:0;visibility:hidden;transform:translateY(6px);transition:.2s}
+.mn>li:hover .dd,.mn>li:focus-within .dd{opacity:1;visibility:visible;transform:none}
+.dd a{display:block;padding:9px 20px;text-decoration:none;font-size:15px}.dd a:hover{background:var(--mist);color:var(--sea2)}
+.ic{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--sea);cursor:pointer}
+.ic[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.burger{display:none}
+@media(max-width:1100px){.mn{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#fff;padding:8px 16px 24px;box-shadow:0 20px 30px rgba(0,0,0,.12);max-height:calc(100vh - 110px);overflow:auto}.mn.open{display:flex}.mn>li>a{padding:14px 4px;font-size:17px;border-bottom:1px solid var(--line)}.dd{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;padding:0 0 8px 12px;display:none}.mn>li.op .dd{display:block}.burger{display:inline-flex;margin-left:auto}.hd .acts{margin-left:0}}
+</style>
+<div class="tb"><div class="wrap"><span>Paraty · Costa Verde do Rio de Janeiro · Patrimônio Mundial da UNESCO</span><a href="https://www.instagram.com/visitparatyrj/">@visitparatyrj</a></div></div>
+<header class="hd"><div class="wrap">
+  <a class="logo" href="#inicio"><b>Visit Paraty</b><small>RIO DE JANEIRO</small></a>
+  <ul class="mn" id="mn"></ul>
+  <button class="ic burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <div class="acts" style="display:flex;gap:8px"><button class="ic" id="snd" aria-pressed="false" aria-label="Ativar música"></button></div>
+</div></header>
+
+<main id="main">
+<div data-v="inicio">
+<!-- ===== FILME DE ABERTURA ===== -->
+<style>
+.film{position:relative;height:min(88vh,820px);min-height:540px;background:#0A1E25;color:#fff;overflow:hidden}
+.sc{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.sc.on{opacity:1;z-index:1}
+.sc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.14)}
+.sc.on img{animation:kb var(--d,7s) linear forwards}
+.sc:nth-child(odd).on img{animation-name:kb2}
+@keyframes kb{from{transform:scale(1.14) translate(1.5%,1%)}to{transform:scale(1.02) translate(0,0)}}
+@keyframes kb2{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.14) translate(-1.5%,-1%)}}
+.film::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(6,24,31,.72),rgba(6,24,31,.15) 60%),linear-gradient(0deg,rgba(6,24,31,.6),transparent 40%)}
+.prog{position:absolute;z-index:4;top:18px;left:max(4vw,16px);right:max(4vw,16px);display:flex;gap:6px}
+.prog button{flex:1;height:22px;padding:9px 0;background:none;border:0;cursor:pointer}
+.prog i{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.prog i b{display:block;height:100%;width:0;background:#fff}
+.fc{position:absolute;z-index:3;left:0;right:0;bottom:0;padding-bottom:clamp(40px,8vh,80px)}
+.fc h1{font-size:clamp(46px,7vw,96px);margin:4px 0 14px}
+.fc .k{font-weight:700;font-size:14px;color:var(--ochre)}
+.fc p{max-width:46ch;font-size:clamp(16px,1.4vw,19px);margin:0 0 24px;opacity:.94}
+.fc .row{display:flex;gap:12px;flex-wrap:wrap}
+.scn{display:block;font:italic 400 clamp(22px,2vw,28px) "DM Serif Display",serif;margin-bottom:10px;min-height:1.3em;transition:opacity .5s}
+.reel{position:absolute;z-index:4;right:max(4vw,16px);bottom:clamp(40px,8vh,80px);width:168px;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:2px solid rgba(255,255,255,.85);box-shadow:0 20px 50px rgba(0,0,0,.45);cursor:pointer;padding:0;background:#000}
+.reel video{width:100%;height:100%;object-fit:cover}
+.reel span{position:absolute;inset:auto 0 0;padding:28px 10px 10px;font:700 12px "DM Sans",sans-serif;color:#fff;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.reel .pl{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;color:var(--sea)}
+.ctl{position:absolute;z-index:4;right:max(4vw,16px);top:52px;display:flex;gap:8px}
+.ctl button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.2);color:#fff;cursor:pointer}
+@media(max-width:760px){.film{height:86svh;height:86vh}.reel{width:110px;bottom:auto;top:64px}.ctl{top:auto;bottom:24px}.fc{padding-bottom:84px}}
+.mv{position:fixed;inset:0;z-index:60;background:rgba(5,16,20,.94);display:none;align-items:center;justify-content:center;padding:20px}
+.mv.open{display:flex}.mv video{max-height:88vh;max-width:100%;aspect-ratio:9/16;border-radius:12px;background:#000}
+.mv button{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--sea);font-size:22px;cursor:pointer}
+</style>
+<section class="film" aria-label="Filme de abertura: cenas de Paraty">
+  <div id="scenes"></div>
+  <div class="prog" id="prog"></div>
+  <div class="ctl"><button id="fPrev" aria-label="Cena anterior">‹</button><button id="fPause" aria-label="Pausar filme">❚❚</button><button id="fNext" aria-label="Próxima cena">›</button></div>
+  <div class="fc"><div class="wrap">
+    <span class="k">Patrimônio Mundial da UNESCO</span>
+    <h1>Descubra Paraty</h1>
+    <span class="scn" id="scn"></span>
+    <p>História viva, ilhas de água esmeralda, cachoeiras na Mata Atlântica e uma agenda cultural o ano inteiro.</p>
+    <div class="row"><a class="btn o" href="#eventos-sec">Próximos eventos</a><a class="btn l" style="color:#fff;box-shadow:inset 0 0 0 1.5px #fff" href="#planeje-sec">Planeje sua viagem</a></div>
+  </div></div>
+  <button class="reel" id="reel" aria-label="Assistir ao vídeo de Paraty ao entardecer"><video muted loop playsinline autoplay preload="metadata" poster="https://images.pexels.com/photos/8032544/pexels-photo-8032544.jpeg?auto=compress&cs=tinysrgb&w=400" src="https://videos.pexels.com/video-files/28041341/12289808_360_640_30fps.mp4"></video><span class="pl" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span>Assista: Paraty ao entardecer</span></button>
+</section>
+<div class="mv" id="mv" role="dialog" aria-label="Vídeo: Paraty ao entardecer"><video id="mvv" controls playsinline preload="none" src="https://videos.pexels.com/video-files/28041341/12289810_720_1280_30fps.mp4"></video><button id="mvx" aria-label="Fechar vídeo">×</button></div>
+
+<!-- ===== DESTAQUES ===== -->
+<style>
+.hl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:-56px;position:relative;z-index:5}
+.hl a{position:relative;display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;color:#fff;text-decoration:none;box-shadow:0 14px 30px rgba(11,61,76,.18);background:#123}
+.hl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}.hl a:hover img{transform:scale(1.06)}
+.hl div{position:absolute;inset:auto 0 0;padding:60px 18px 18px;background:linear-gradient(transparent,rgba(6,24,31,.88))}
+.hl small{font-weight:700;color:var(--ochre)}.hl h3{margin-top:4px}
+@media(max-width:900px){.hl{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}}
+@media(max-width:520px){.hl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.hl a{flex:none;width:72vw;scroll-snap-align:start}}
+</style>
+<div class="wrap"><div class="hl" id="hl"></div></div>
+
+<!-- ===== PRÓXIMOS EVENTOS ===== -->
+<style>
+.evs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.ev{display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;transition:box-shadow .3s,transform .3s}
+.ev:hover{box-shadow:0 16px 30px rgba(11,61,76,.12);transform:translateY(-3px)}
+.ev .im{position:relative}.ev img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.ev .dt{position:absolute;left:12px;top:12px;background:#fff;border-radius:6px;padding:6px 10px;text-align:center;line-height:1.1;color:var(--sea)}
+.ev .dt b{display:block;font:400 20px "DM Serif Display",serif}.ev .dt small{font-size:11px;font-weight:700;text-transform:uppercase}
+.ev .in{padding:16px 16px 20px;display:flex;flex-direction:column;gap:6px}
+.ev .cat{font-size:12px;font-weight:700;color:var(--ochre)}.ev h3{font-size:19px}.ev p{margin:0;font-size:14px;color:var(--soft)}
+@media(max-width:1100px){.evs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.ev{flex:none;width:min(280px,78vw);scroll-snap-align:start}}
+</style>
+<section class="band" id="eventos-sec"><div class="wrap">
+  <div class="sh"><div><span class="kick">Agenda</span><h2>Próximos eventos</h2></div><a class="more" href="#agenda">Todos os eventos →</a></div>
+  <div class="evs" id="evs"></div>
+  <p style="font-size:13px;color:var(--soft);margin:18px 0 0">Meses de referência; as datas exatas de cada edição são divulgadas pelos organizadores e pela Prefeitura de Paraty.</p>
+</div></section>
+
+<!-- ===== EDITORIAS ===== -->
+<style>
+.ed{background:var(--mist)}.ed+.ed{padding-top:0}
+.arts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.art{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#fff;border-radius:10px;overflow:hidden;text-decoration:none;transition:box-shadow .3s}
+.art:hover{box-shadow:0 16px 30px rgba(11,61,76,.12)}
+.art img{width:100%;height:100%;min-height:240px;object-fit:cover}
+.art .in{padding:24px;display:flex;flex-direction:column;gap:10px}
+.art .cat{font-size:12px;font-weight:700;color:var(--ochre)}.art p{margin:0;color:var(--soft);font-size:15px}
+.art .rd{margin-top:auto;font-weight:700;color:var(--sea2);font-size:14px}
+@media(max-width:900px){.arts{grid-template-columns:1fr}}
+@media(max-width:560px){.art{grid-template-columns:1fr}.art img{min-height:0;aspect-ratio:16/10}}
+</style>
+<div id="editorias"></div>
+
+<!-- ===== PLANEJE ===== -->
+<style>
+.pl4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.pl4 a{display:flex;flex-direction:column;gap:8px;padding:24px;border:1px solid var(--line);border-radius:10px;text-decoration:none;transition:border-color .3s}
+.pl4 a:hover{border-color:var(--sea2)}.pl4 svg{color:var(--sea2)}.pl4 p{margin:0;color:var(--soft);font-size:14px}
+@media(max-width:900px){.pl4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.pl4{grid-template-columns:1fr}}
+</style>
+<section class="band" id="planeje-sec"><div class="wrap">
+  <div class="sh"><div><span class="kick">Planeje sua viagem</span><h2>Informações úteis</h2></div></div>
+  <div class="pl4" id="pl4"></div>
+</div></section>
+
+<!-- ===== PARCEIROS ===== -->
+<style>
+.pa{background:var(--sea);color:#fff;border-radius:14px;padding:clamp(32px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.pa p{color:#CFE0E5;margin:14px 0 0}.pa ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.pa li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.07);padding:16px;border-radius:8px}.pa li b{display:block}
+.pa li span{color:#CFE0E5;font-size:14px}
+@media(max-width:860px){.pa{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap"><div class="pa">
+  <div><span class="kick" style="color:var(--ochre)">Parceiros Visit Paraty</span><h2>Sua empresa no portal de Paraty</h2><p>Pousadas, restaurantes, agências de passeio e produtores culturais podem fazer parte da rede Visit Paraty e falar direto com quem está planejando a viagem.</p><p style="margin-top:24px"><a class="btn o" href="https://www.instagram.com/visitparatyrj/">Quero ser parceiro</a></p></div>
+  <ul><li><b style="font-size:26px;color:var(--ochre)">1</b><div><b>Vitrine no portal</b><span>Página com fotos, diferenciais e contato direto.</span></div></li><li><b style="font-size:26px;color:var(--ochre)">2</b><div><b>Presença no Instagram</b><span>Conteúdo no @visitparatyrj para quem já está escolhendo a viagem.</span></div></li><li><b style="font-size:26px;color:var(--ochre)">3</b><div><b>Agenda e destaques</b><span>Seu evento ou experiência em destaque nas épocas certas.</span></div></li></ul>
+</div></div></section>
+</div>
+
+<!-- ===== PÁGINAS INTERNAS ===== -->
+<style>
+.ph{position:relative;min-height:420px;display:flex;align-items:end;color:#fff;background:#123}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,24,31,.82),rgba(6,24,31,.1))}
+.ph .wrap{position:relative;z-index:1;width:100%;padding-block:48px}
+.ph h1{font-size:clamp(38px,5vw,64px);margin-top:8px}.ph .bc{font-size:14px}.ph .bc a{color:#fff}
+.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:clamp(30px,5vw,64px);padding-block:clamp(48px,6vw,80px)}
+.body article p{font-size:18px;line-height:1.75;margin:0 0 20px;color:#2C3B42}.body article p:first-child{font-size:21px;color:var(--ink)}
+.body aside{display:flex;flex-direction:column;gap:14px}
+.body aside h3{font-size:20px;margin-bottom:4px}
+.rel{display:grid;grid-template-columns:80px minmax(0,1fr);gap:12px;text-decoration:none;align-items:center}
+.rel img{width:80px;height:64px;object-fit:cover;border-radius:6px}.rel b{font-size:15px;line-height:1.3}
+.cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;padding-block:clamp(48px,6vw,80px)}
+.cal div{border:1px solid var(--line);border-radius:10px;padding:22px}.cal small{font-weight:700;color:var(--ochre)}.cal p{margin:6px 0 0;color:var(--soft);font-size:15px}
+@media(max-width:860px){.body{grid-template-columns:1fr}}
+</style>
+<div data-v="pg" hidden id="pg"></div>
+</main>
+
+<!-- ===== RODAPÉ ===== -->
+<style>
+.ig{background:var(--ochre);color:#1B1408}.ig .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-block:36px}
+.ig h2{font-size:clamp(26px,3vw,36px)}
+.ft{background:#082C37;color:#B7C8CD;font-size:15px;padding:64px 0 calc(28px + env(safe-area-inset-bottom))}
+.ft .cols{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr));gap:32px}
+.ft h4{color:#fff;font-size:15px;margin:0 0 14px}.ft a{display:block;text-decoration:none;padding:4px 0;color:#DCE7EA}.ft a:hover{color:var(--ochre)}
+.ft .cr{border-top:1px solid #1B4552;margin-top:44px;padding-top:22px;font-size:12.5px;line-height:1.7;color:#8FA7AE}
+@media(max-width:960px){.ft .cols{grid-template-columns:1fr 1fr}.ft .cols>div:first-child{grid-column:1/-1}}
+</style>
+<section class="ig"><div class="wrap"><h2>Acompanhe Paraty no Instagram</h2><a class="btn s" href="https://www.instagram.com/visitparatyrj/">Seguir @visitparatyrj</a></div></section>
+<footer class="ft"><div class="wrap">
+  <div class="cols">
+    <div><a class="logo" href="#inicio" style="color:#fff"><b>Visit Paraty</b><small>RIO DE JANEIRO</small></a><p style="margin:16px 0 0;max-width:34ch">O portal para descobrir, planejar e viver Paraty: história, natureza, cultura e gastronomia na Costa Verde.</p></div>
+    <div><h4>A cidade</h4><div id="fA"></div></div>
+    <div><h4>O que fazer</h4><div id="fB"></div></div>
+    <div><h4>Planeje</h4><div id="fC"></div></div>
+    <div><h4>Visit Paraty</h4><a href="https://www.instagram.com/visitparatyrj/">Seja parceiro</a><a href="https://www.instagram.com/visitparatyrj/">Contato</a><a href="../">Versão editorial do site</a></div>
+  </div>
+  <p class="cr">Fotos via Pexels: Gilberto Olimpio, Gabriel Zachi, Jerson Martins, Kaio Fonseca Mazão, Carolina Ferreira, Andre Manuel, Gezer Amorim, Wallaf De Freitas, Igor Sanches, Lucas Alcântara, Fernando B M, Anderson Alves, Ruca Souza, Fritz CAT, Renata Moraes. Vídeo: “Cidade Antiga de Paraty”, Max Photographer (Pexels). Música: “Bossa Nova Jazz”, HitsLab (Pixabay). © Visit Paraty · Paraty, RJ</p>
+</div></footer>
+
+<script>
+{
+const P=(id,w)=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+/* ---------- artigos (páginas) ---------- */
+const A={
+'historia':['Explore Paraty','A história de Paraty',34634389,['Paraty foi elevada a vila em 1667 e, no século XVIII, tornou-se o porto por onde o ouro de Minas Gerais descia a serra pelo Caminho do Ouro rumo a Portugal.','O nome vem do tupi e lembra o parati, um peixe da família da tainha. Depois do ciclo do ouro vieram o café e os alambiques, que fizeram da cachaça de Paraty uma das mais famosas do país.','Quando as rotas comerciais mudaram, a cidade ficou quase isolada por mais de cem anos — e esse isolamento preservou o casario de cal, as igrejas e as ruas de pedra pé-de-moleque. O conjunto foi tombado pelo IPHAN em 1958, declarado Monumento Nacional em 1966 e, em 2019, a UNESCO reconheceu “Paraty e Ilha Grande — Cultura e Biodiversidade” como o primeiro sítio misto do Brasil.']],
+'centro-historico':['O que fazer','Centro Histórico a pé',8173343,['O Centro Histórico é fechado para carros e se percorre a pé, entre igrejas, ateliês, galerias e casarões coloniais.','Não deixe de ver a Igreja de Santa Rita, à beira da baía, a Igreja de Nossa Senhora do Rosário e São Benedito e a Matriz de Nossa Senhora dos Remédios. No alto do Morro da Vila Velha fica o Forte Defensor Perpétuo.','As ruas têm caimento para o centro: nas marés mais altas, o mar entra na cidade e volta, espelhando o casario. Use tênis ou sandálias firmes — as pedras são irregulares.']],
+'passeios-barco':['O que fazer','Passeios de barco pelas ilhas',8571177,['A baía de Paraty se abre em ilhas, enseadas e praias que só se alcançam pelo mar. O passeio clássico é a escuna, com paradas para mergulho em ilhas de água transparente.','Para mais privacidade, lanchas e veleiros privativos fazem roteiros sob medida, com enseadas mais reservadas e almoço a bordo ou numa praia isolada.','Contrate embarcações cadastradas, confira os coletes a bordo e pergunte sobre o tempo: em dias de vento sul os roteiros mudam.']],
+'praias':['O que fazer','Praias de Paraty e Trindade',7742286,['Perto do centro, Jabaquara e Pontal têm mar calmo e raso. Pela baía, Praia Vermelha e Praia da Lula são paradas clássicas dos passeios de barco.','Em Trindade, a vila de pescadores reúne praias abertas, surfe e a piscina natural do Cachadaço, entre rochas. Mais adiante, a Praia do Sono e as praias dos Antigos só se alcançam por trilha ou de barco.','Leve água, protetor e repelente, e baixe mapas antes: em várias dessas praias o sinal de celular é fraco ou inexistente.']],
+'cachoeiras':['O que fazer','Cachoeiras da estrada Paraty–Cunha',12513602,['A estrada que sobe a serra em direção a Cunha concentra algumas das cachoeiras mais procuradas da região, como o Tobogã, onde a pedra lisa vira escorregador natural, e o Poço do Tarzan.','No caminho também ficam alambiques que recebem visitantes para degustação de cachaça artesanal.','Atenção: com chuva forte na serra, o rio pode subir de repente. Se a água turvar ou começar a subir, saia imediatamente.']],
+'mamangua':['O que fazer','Saco do Mamanguá, o fiorde tropical',27832664,['O Saco do Mamanguá é um braço de mar estreito entre montanhas de Mata Atlântica, com comunidades caiçaras e águas calmas.','O acesso é de barco a partir de Paraty-Mirim. Para quem gosta de trilha, a subida ao Pão de Açúcar do Mamanguá revela a vista completa da enseada.','É um passeio de natureza: leve água, lanche e calçado adequado.']],
+'gastronomia':['Onde comer','A cozinha de Paraty',35661526,['A mesa de Paraty junta a tradição caiçara — com o peixe com banana e frutos do mar direto dos barcos — e restaurantes autorais nos casarões iluminados do Centro Histórico.','Em alta temporada, FLIP e feriados, os restaurantes do centro lotam cedo: reserve com antecedência.','Para fechar a noite, prove a Gabriela, a cachaça com cravo e canela servida em quase todos os bares da cidade.']],
+'cachaca':['Onde comer','Rota da cachaça',8032846,['Desde o século XIX, Paraty é sinônimo de cachaça de qualidade. Vários alambiques da região recebem visitantes para conhecer o processo e degustar rótulos artesanais.','Em agosto, o Festival da Cachaça, Cultura e Sabores reúne produtores, gastronomia e música na cidade.','Beba com moderação e, se for dirigir, combine um motorista ou passeio guiado.']],
+'flip':['Eventos','FLIP — Festa Literária Internacional',31486268,['Desde 2003, a FLIP transforma Paraty num dos principais encontros literários do mundo, com autores brasileiros e estrangeiros, debates e uma extensa programação paralela.','A festa acontece tradicionalmente no inverno, e a cidade lota: reserve hospedagem e restaurantes com bastante antecedência.','Acompanhe a programação oficial da FLIP e o @visitparatyrj para as novidades de cada edição.']],
+'divino':['Eventos','Festa do Divino Espírito Santo',38516343,['A Festa do Divino é a maior celebração religiosa de Paraty, realizada cinquenta dias após a Páscoa, no Pentecostes.','Folias percorrem a cidade, há procissões, distribuição de doces e a cidade se enfeita com bandeirinhas — uma das tradições mais bonitas do Brasil colonial.','A data muda a cada ano conforme o calendário da Páscoa.']],
+'onde-ficar':['Onde ficar','Onde se hospedar em Paraty',8032848,['Centro Histórico: pousadas em casarões coloniais, com tudo a pé — igrejas, galerias, restaurantes e festivais.','Pontal e Jabaquara: pé na areia, a poucos minutos de caminhada do centro. Estrada Paraty–Cunha: silêncio da serra, cachoeiras e suítes com piscina privativa no meio da Mata Atlântica.','Trindade: clima de vila de pescadores, pousadas simples e campings perto das praias mais selvagens.']],
+'como-chegar':['Planeje','Como chegar a Paraty',14406358,['De carro, pela Rio–Santos (BR-101): cerca de 4 a 5 horas a partir do Rio de Janeiro ou de São Paulo. Há ônibus diretos das duas capitais.','Paraty não tem voos comerciais. Os aeroportos mais usados são Galeão e Santos Dumont, no Rio, e Guarulhos, em São Paulo, com transfer até a cidade. Há aeródromo para aviões e helicópteros particulares.','Na cidade, deixe o carro nos estacionamentos do entorno: o Centro Histórico é fechado para veículos.']]
+};
+const AG=[['Jan','Folia de Reis','Tradição','As folias percorrem a cidade com cantos e bandeiras.',41091634],['Fev','Carnaval histórico','Festa','Blocos tradicionais entre o casario colonial.',26570955],['Mar/Abr','Semana Santa','Religioso','Procissões à luz de velas pelas ruas de pedra.',31950022],['Mai/Jun','Festa do Divino','Religioso','A maior festa religiosa da cidade, 50 dias após a Páscoa.',38516343],['Jun','Bourbon Festival Paraty','Música','Jazz, blues e soul em palcos a céu aberto, gratuitos.',35661529],['Jul','FLIP','Literatura','A Festa Literária Internacional de Paraty.',31486268],['Ago','Festival da Cachaça','Gastronomia','Alambiques, comida típica e música na praça.',8032846],['Set','Paraty em Foco','Fotografia','Festival internacional de fotografia.',26570956],['Dez','Réveillon na baía','Festa','Fogos sobre a água e a virada mais charmosa da Costa Verde.',8032544]];
+
+/* ---------- menu ---------- */
+const MENU=[['Onde ficar','onde-ficar',[['Onde se hospedar','onde-ficar'],['Centro Histórico','onde-ficar'],['Estrada Paraty–Cunha','onde-ficar'],['Trindade','onde-ficar']]],['O que fazer','passeios-barco',[['Passeios de barco','passeios-barco'],['Praias','praias'],['Cachoeiras','cachoeiras'],['Saco do Mamanguá','mamangua'],['Centro Histórico a pé','centro-historico']]],['Eventos','agenda',[['Agenda do ano','agenda'],['FLIP','flip'],['Festa do Divino','divino']]],['Onde comer','gastronomia',[['A cozinha de Paraty','gastronomia'],['Rota da cachaça','cachaca']]],['Explore Paraty','historia',[['A história de Paraty','historia'],['Centro Histórico','centro-historico']]],['Planeje','como-chegar',[['Como chegar','como-chegar'],['Onde ficar','onde-ficar']]]];
+$('#mn').innerHTML=MENU.map(([t,h,sub])=>`<li><a href="#${h}">${t}</a><div class="dd">${sub.map(([s,l])=>`<a href="#${l}">${s}</a>`).join('')}</div></li>`).join('');
+$('#burger').onclick=()=>{const o=$('#mn').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+$$('#mn>li>a').forEach(a=>a.addEventListener('click',e=>{if(innerWidth<=1100){e.preventDefault();a.parentElement.classList.toggle('op')}}));
+$$('#mn .dd a').forEach(a=>a.addEventListener('click',()=>{$('#mn').classList.remove('open');$('#burger').setAttribute('aria-expanded','false')}));
+$('#fA').innerHTML=[['A história','historia'],['Centro Histórico','centro-historico'],['Agenda','agenda'],['FLIP','flip']].map(([t,h])=>`<a href="#${h}">${t}</a>`).join('');
+$('#fB').innerHTML=[['Passeios de barco','passeios-barco'],['Praias','praias'],['Cachoeiras','cachoeiras'],['Onde comer','gastronomia']].map(([t,h])=>`<a href="#${h}">${t}</a>`).join('');
+$('#fC').innerHTML=[['Como chegar','como-chegar'],['Onde ficar','onde-ficar'],['Rota da cachaça','cachaca']].map(([t,h])=>`<a href="#${h}">${t}</a>`).join('');
+
+/* ---------- home ---------- */
+const HL=[['Verão','As ilhas da baía','passeios-barco',8571177],['Cultura','FLIP, a festa literária','flip',31486268],['Tradição','Festa do Divino','divino',41091634],['Natureza','Praias de Trindade','praias',27111422]];
+$('#hl').innerHTML=HL.map(([k,t,h,id])=>`<a href="#${h}"><img alt="" src="${P(id,700)}"><div><small>${k}</small><h3>${t}</h3></div></a>`).join('');
+$('#evs').innerHTML=[3,4,5,6,8].map(i=>{const [m,t,c,d,id]=AG[i];return `<a class="ev" href="#agenda"><div class="im"><img loading="lazy" alt="" src="${P(id,600)}"><span class="dt"><small>Mês</small><b>${m.replace('/','–')}</b></span></div><div class="in"><span class="cat">${c}</span><h3>${t}</h3><p>${d}</p></div></a>`}).join('');
+const ED=[['Gastronomia','Onde comer',['gastronomia','cachaca']],['Turismo','O que fazer',['passeios-barco','mamangua']],['Natureza','Praias e cachoeiras',['praias','cachoeiras']],['Cultura e festas','Explore Paraty',['flip','historia']]];
+$('#editorias').innerHTML=ED.map(([k,t,ids],i)=>`<section class="band ed"><div class="wrap"><div class="sh"><div><span class="kick">${k}</span><h2>${t}</h2></div><a class="more" href="#${ids[0]}">Ver mais →</a></div><div class="arts">${ids.map(id=>{const a=A[id];return `<a class="art" href="#${id}"><img loading="lazy" alt="" src="${P(a[2],700)}"><div class="in"><span class="cat">${a[0]}</span><h3>${a[1]}</h3><p>${a[3][0]}</p><span class="rd">Ler mais →</span></div></a>`}).join('')}</div></div></section>`).join('');
+const IC={car:'<path d="M5 17h14M6 17l1.5-6h9L18 17M7 17v2M17 17v2"/><circle cx="8" cy="14.5" r=".8"/><circle cx="16" cy="14.5" r=".8"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>',bed:'<path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/>',map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>'};
+$('#pl4').innerHTML=[['car','Como chegar','Rio–Santos, aeroportos e transfer.','como-chegar'],['sun','Quando ir','Verão para o mar, inverno para a FLIP.','agenda'],['bed','Onde ficar','Do Centro Histórico à serra.','onde-ficar'],['map','Centro Histórico','Roteiro a pé pelas igrejas e casarões.','centro-historico']].map(([i,t,d,h])=>`<a href="#${h}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[i]}</svg><h3 style="font-size:20px">${t}</h3><p>${d}</p></a>`).join('');
+
+/* ---------- filme de abertura ---------- */
+const SC=[[8571177,'As ilhas da baía'],[31486268,'O Centro Histórico'],[7742286,'Trindade e suas praias'],[38516343,'Festas e tradições'],[27832664,'Águas esmeralda'],[8032544,'Fim de tarde no cais']];
+const DUR=7000;let cur=0,t0=0,paused=false,raf;
+$('#scenes').innerHTML=SC.map(([id,t],i)=>`<div class="sc${i?'':' on'}" style="--d:${DUR+1400}ms"><img alt="${t}" ${i>1?'loading="lazy"':''} src="${P(id,1920)}"></div>`).join('');
+$('#prog').innerHTML=SC.map(([,t],i)=>`<button aria-label="Cena ${i+1}: ${t}"><i><b></b></i></button>`).join('');
+const scs=$$('.sc'),bars=$$('#prog b');
+function show(i){cur=(i+SC.length)%SC.length;scs.forEach((s,k)=>{s.classList.toggle('on',k===cur);if(k===cur){const im=s.querySelector('img');im.style.animation='none';im.offsetHeight;im.style.animation=''}});bars.forEach((b,k)=>b.style.width=k<cur?'100%':'0');$('#scn').textContent=SC[cur][1];t0=performance.now()}
+function loop(now){if(!paused){const k=Math.min(1,(now-t0)/DUR);bars[cur].style.width=k*100+'%';if(k>=1)show(cur+1)}raf=requestAnimationFrame(loop)}
+$$('#prog button').forEach((b,i)=>b.onclick=()=>show(i));
+$('#fNext').onclick=()=>show(cur+1);$('#fPrev').onclick=()=>show(cur-1);
+$('#fPause').onclick=()=>{paused=!paused;if(!paused)t0=performance.now()-parseFloat(bars[cur].style.width||0)/100*DUR;$('#fPause').textContent=paused?'▶':'❚❚';$('#fPause').setAttribute('aria-label',paused?'Continuar filme':'Pausar filme');scs.forEach(s=>s.querySelector('img').style.animationPlayState=paused?'paused':'running')};
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)paused=true;
+show(0);raf=requestAnimationFrame(loop);
+/* vídeo em tela cheia */
+const mv=$('#mv'),mvv=$('#mvv');
+$('#reel').onclick=()=>{mv.classList.add('open');if(au&&on){au.pause()}mvv.currentTime=0;mvv.play().catch(()=>{});$('#mvx').focus()};
+const closeMv=()=>{mv.classList.remove('open');mvv.pause();if(au&&on)au.play().catch(()=>{});$('#reel').focus()};
+$('#mvx').onclick=closeMv;mv.onclick=e=>{if(e.target===mv)closeMv()};addEventListener('keydown',e=>{if(e.key==='Escape'&&mv.classList.contains('open'))closeMv()});
+
+/* ---------- rotas ---------- */
+const home=$('[data-v=inicio]'),pg=$('#pg');
+function page(id){
+ if(id==='agenda')return `<section class="ph"><img alt="" src="${P(38516343,1800)}"><div class="wrap"><span class="bc"><a href="#inicio">Início</a> / Eventos</span><h1>Agenda do ano em Paraty</h1></div></section><div class="wrap"><div class="cal">${AG.map(([m,t,c,d])=>`<div><small>${m} · ${c}</small><h3 style="margin-top:6px">${t}</h3><p>${d}</p></div>`).join('')}</div><p style="color:var(--soft);margin:0 0 64px">As datas exatas mudam a cada ano. Confirme no calendário oficial da Prefeitura de Paraty e nas páginas de cada evento.</p></div>`;
+ const a=A[id],rel=Object.keys(A).filter(k=>k!==id&&A[k][0]===a[0]).concat(Object.keys(A).filter(k=>k!==id&&A[k][0]!==a[0])).slice(0,4);
+ return `<section class="ph"><img alt="" src="${P(a[2],1800)}"><div class="wrap"><span class="bc"><a href="#inicio">Início</a> / ${a[0]}</span><h1>${a[1]}</h1></div></section>
+ <div class="wrap body"><article>${a[3].map(p=>`<p>${p}</p>`).join('')}<p><a class="btn s" href="#inicio">Voltar ao início</a></p></article><aside><h3>Veja também</h3>${rel.map(k=>`<a class="rel" href="#${k}"><img loading="lazy" alt="" src="${P(A[k][2],200)}"><b>${A[k][1]}</b></a>`).join('')}</aside></div>`}
+function route(){const h=location.hash.slice(1);if(h.endsWith('-sec')){home.hidden=false;pg.hidden=true;return}const isPg=!!A[h]||h==='agenda';home.hidden=isPg;pg.hidden=!isPg;
+ if(isPg){pg.innerHTML=page(h);document.title=(h==='agenda'?'Agenda':A[h][1])+' · Visit Paraty';paused=true;scrollTo(0,0)}else{document.title='Visit Paraty — o portal oficial do @visitparatyrj';if(!$('#fPause').textContent.includes('▶'))paused=false;t0=performance.now();if(h==='inicio'||!h)scrollTo(0,0)}
+ $('#mn').classList.remove('open')}
+addEventListener('hashchange',route);
+
+/* ---------- música ---------- */
+const MUSIC='https://cdn.pixabay.com/download/audio/2026/11/16/audio_45999a68e8.mp3';
+let au,on=false,fade;
+function ramp(to,ms){clearInterval(fade);const from=au.volume,s=performance.now();fade=setInterval(()=>{const k=Math.min(1,(performance.now()-s)/ms);au.volume=from+(to-from)*k;if(k>=1){clearInterval(fade);if(to===0)au.pause()}},40)}
+const paint=()=>{$('#snd').innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>${on?'':'<path d="M3 3l18 18"/>'}</svg>`;$('#snd').setAttribute('aria-pressed',on);$('#snd').setAttribute('aria-label',on?'Desligar música':'Ativar música')};
+$('#snd').onclick=()=>{on=!on;if(on){if(!au){au=new Audio(MUSIC);au.loop=true;au.volume=0}au.volume=0;au.play().then(()=>ramp(.7,1800)).catch(()=>{on=false;paint()})}else if(au)ramp(0,700);paint()};
+document.addEventListener('visibilitychange',()=>{if(!au||!on)return;document.hidden?au.pause():au.play().catch(()=>{})});
+paint();route();
+}
+</script>
+</body>
+</html>
