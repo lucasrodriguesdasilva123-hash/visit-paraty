@@ -94,9 +94,9 @@ body{top:0!important}#gt{display:none}font{background:none!important;box-shadow:
 </style>
 <section class="hero" aria-label="Paraty">
   <div class="tri" aria-hidden="true">
-    <video class="m1" muted loop playsinline preload="none" data-t="8.5" poster="https://images.pexels.com/photos/31486268/pexels-photo-31486268.jpeg?auto=compress&cs=tinysrgb&w=700"></video>
-    <video class="m2" muted loop playsinline autoplay preload="auto" data-t="0" poster="https://images.pexels.com/photos/8032544/pexels-photo-8032544.jpeg?auto=compress&cs=tinysrgb&w=900"></video>
-    <video class="m3" muted loop playsinline preload="none" data-t="17" poster="https://images.pexels.com/photos/8032854/pexels-photo-8032854.jpeg?auto=compress&cs=tinysrgb&w=700"></video>
+    <video class="m1" muted loop playsinline webkit-playsinline preload="none" data-t="8.5" poster="https://images.pexels.com/photos/31486268/pexels-photo-31486268.jpeg?auto=compress&cs=tinysrgb&w=700"></video>
+    <video class="m2" muted loop playsinline webkit-playsinline autoplay preload="auto" data-t="0" src="https://videos.pexels.com/video-files/28041341/12289809_540_960_30fps.mp4" poster="https://images.pexels.com/photos/8032544/pexels-photo-8032544.jpeg?auto=compress&cs=tinysrgb&w=900"></video>
+    <video class="m3" muted loop playsinline webkit-playsinline preload="none" data-t="17" poster="https://images.pexels.com/photos/8032854/pexels-photo-8032854.jpeg?auto=compress&cs=tinysrgb&w=700"></video>
   </div>
   <div class="hc">
     <span class="lbl">Patrimônio Mundial · UNESCO</span>
@@ -312,7 +312,7 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('hashchange'
 
 /* tríptico: no celular só o vídeo central carrega */
 const wide=matchMedia('(min-width:761px)');
-function playVids(){vids.forEach(v=>{if(getComputedStyle(v).display==='none')return;if(!v.src){v.src=VID;v.addEventListener('loadedmetadata',()=>{v.currentTime=+v.dataset.t||0},{once:true})}const p=v.play();p&&p.catch(()=>{})})}
+function playVids(){vids.forEach(v=>{if(getComputedStyle(v).display==='none')return;v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');if(!v.src){v.src=VID;v.addEventListener('loadedmetadata',()=>{v.currentTime=+v.dataset.t||0},{once:true})}const p=v.play();p&&p.catch(()=>{})})}
 wide.addEventListener?wide.addEventListener('change',()=>home.hidden||playVids()):wide.addListener(()=>home.hidden||playVids());
 
 /* menu */
@@ -333,7 +333,11 @@ let muted=false;
 $('#snd').onclick=()=>{on=!on;muted=!on;try{on?startAudio():stopAudio()}catch(e){on=false}paint()};
 /* música automática: tenta tocar ao abrir; se o navegador bloquear, começa no primeiro toque/clique/tecla */
 const auto=()=>{if(on||muted)return;on=true;if(!au){au=new Audio(MUSIC);au.loop=true;au.preload='auto'}au.volume=0;au.play().then(()=>{ramp(.7,1800);paint();['pointerdown','touchend','keydown'].forEach(ev=>removeEventListener(ev,onGesture,true))}).catch(()=>{on=false;paint()})};
-const onGesture=e=>{if(e.target.closest&&e.target.closest('#snd'))return;auto()};
+/* celular em modo economia de bateria bloqueia autoplay: o vídeo começa no primeiro toque */
+const kick=()=>{if(!home.hidden)vids.forEach(v=>{if(getComputedStyle(v).display!=='none'&&v.paused){v.muted=true;const q=v.play();q&&q.catch(()=>{})}})};
+['touchstart','pointerdown','scroll'].forEach(ev=>addEventListener(ev,kick,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
+const onGesture=e=>{if(e.target.closest&&e.target.closest('#snd'))return;auto();kick()};
 ['pointerdown','touchend','keydown'].forEach(ev=>addEventListener(ev,onGesture,true));
 let invReady=false;const inv=$('#inv');const syncInv=()=>{inv.hidden=on||muted||!invReady};setTimeout(()=>{invReady=true;syncInv()},1200);
 inv.onclick=()=>auto();
