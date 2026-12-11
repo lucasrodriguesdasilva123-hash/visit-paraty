@@ -108,7 +108,7 @@ body{top:0!important}#gt{display:none}font{background:none!important;box-shadow:
 .mv button{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--sea);font-size:22px;cursor:pointer}
 </style>
 <section class="film" aria-label="Filme de abertura: cenas de Paraty">
-  <video class="bgv" id="bgv" muted loop playsinline webkit-playsinline autoplay preload="auto" poster="../assets/paraty-capa.jpg?v=9" aria-hidden="true"><source media="(max-width:760px)" src="../assets/paraty-cel.mp4?v=9" type="video/mp4"></video>
+  <video class="bgv" id="bgv" muted loop playsinline webkit-playsinline autoplay preload="auto" poster="../assets/paraty-capa.jpg?v=10" aria-hidden="true"><source media="(max-width:760px)" src="../assets/paraty-hdr-cel.mp4?v=10" type="video/mp4; codecs=&quot;hvc1&quot;"><source media="(max-width:760px)" src="../assets/paraty-cel.mp4?v=10" type="video/mp4"></video>
   <div id="scenes"></div>
   <div class="prog" id="prog"></div>
   <div class="ctl"><button id="fPrev" aria-label="Cena anterior">‹</button><button id="fPause" aria-label="Pausar filme">❚❚</button><button id="fNext" aria-label="Próxima cena">›</button></div>
@@ -119,9 +119,9 @@ body{top:0!important}#gt{display:none}font{background:none!important;box-shadow:
     <p>História viva, ilhas de água esmeralda, cachoeiras na Mata Atlântica e uma agenda cultural o ano inteiro.</p>
     <div class="row"><a class="btn o" href="#eventos-sec">Próximos eventos</a><a class="btn l" style="color:#fff;box-shadow:inset 0 0 0 1.5px #fff" href="#planeje-sec">Planeje sua viagem</a></div>
   </div></div>
-  <button class="reel" id="reel" aria-label="Assistir ao filme de Paraty"><video id="rv" muted loop playsinline webkit-playsinline autoplay preload="auto" poster="../assets/paraty-capa.jpg?v=9" src="../assets/paraty-cel.mp4?v=9"></video><span class="pl" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span>Assista: o filme de Paraty</span></button>
+  <button class="reel" id="reel" aria-label="Assistir ao filme de Paraty"><video id="rv" muted loop playsinline webkit-playsinline autoplay preload="auto" poster="../assets/paraty-capa.jpg?v=10" ></video><span class="pl" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span>Assista: o filme de Paraty</span></button>
 </section>
-<div class="mv" id="mv" role="dialog" aria-label="Vídeo: o filme de Paraty"><video id="mvv" controls playsinline preload="none" src="../assets/paraty-cel.mp4?v=9"></video><button id="mvx" aria-label="Fechar vídeo">×</button></div>
+<div class="mv" id="mv" role="dialog" aria-label="Vídeo: o filme de Paraty"><video id="mvv" controls playsinline preload="none" ></video><button id="mvx" aria-label="Fechar vídeo">×</button></div>
 
 <!-- ===== DESTAQUES ===== -->
 <style>
@@ -326,6 +326,7 @@ let muted=false;
 $('#snd').onclick=()=>{on=!on;muted=!on;if(on){if(!au){au=new Audio(MUSIC);au.loop=true;au.volume=0}au.volume=0;au.play().then(()=>ramp(.7,500)).catch(()=>{on=false;paint()})}else if(au)ramp(0,700);paint()};
 document.addEventListener('visibilitychange',()=>{if(!au||!on)return;document.hidden?au.pause():au.play().catch(()=>{})});
 const auto=()=>{if(on||muted)return;on=true;if(!au){au=new Audio(MUSIC);au.loop=true}au.volume=0;au.play().then(()=>{ramp(.7,500);paint();['pointerdown','touchend','keydown'].forEach(ev=>removeEventListener(ev,onGesture,true))}).catch(()=>{on=false;paint()})};
+const HV=document.createElement('video').canPlayType('video/mp4; codecs="hvc1"');$('#rv').src=HV?'../assets/paraty-hdr-cel.mp4?v=10':'../assets/paraty-cel.mp4?v=10';$('#mvv').src=HV?'../assets/paraty-hdr-cel.mp4?v=10':'../assets/paraty-cel.mp4?v=10';
 const rv=$('#rv'),bgv=$('#bgv');const kick=()=>{[rv,bgv].forEach(v=>{if(getComputedStyle(v).display!=='none'&&v.paused){v.muted=true;const q=v.play();q&&q.catch(()=>{})}})};
 ['touchstart','pointerdown','scroll'].forEach(ev=>addEventListener(ev,kick,{passive:true}));kick();
 const onGesture=e=>{if(e.target.closest&&(e.target.closest('#snd')||e.target.closest('#reel'))||e.target.closest('#inv'))return;auto()};

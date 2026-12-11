@@ -96,7 +96,7 @@ body{top:0!important}#gt{display:none}font{background:none!important;box-shadow:
 <section class="hero" aria-label="Paraty">
   <div class="tri" aria-hidden="true">
     <video class="m1" muted loop playsinline webkit-playsinline preload="none" data-t="7.9" poster="https://images.pexels.com/photos/31486268/pexels-photo-31486268.jpeg?auto=compress&cs=tinysrgb&w=700"></video>
-    <video class="m2" muted loop playsinline webkit-playsinline autoplay preload="auto" data-t="0" poster="assets/paraty-capa.jpg?v=9"><source media="(max-width:760px)" src="assets/paraty-cel.mp4?v=9" type="video/mp4"><source src="assets/paraty-hd.mp4?v=9" type="video/mp4"></video>
+    <video class="m2" muted loop playsinline webkit-playsinline autoplay preload="auto" data-t="0" poster="assets/paraty-capa.jpg?v=10"><source media="(max-width:760px)" src="assets/paraty-hdr-cel.mp4?v=10" type="video/mp4; codecs=&quot;hvc1&quot;"><source media="(max-width:760px)" src="assets/paraty-cel.mp4?v=10" type="video/mp4"><source src="assets/paraty-hdr.mp4?v=10" type="video/mp4; codecs=&quot;hvc1&quot;"><source src="assets/paraty-hd.mp4?v=10" type="video/mp4"></video>
     <video class="m3" muted loop playsinline webkit-playsinline preload="none" data-t="15.8" poster="https://images.pexels.com/photos/8032854/pexels-photo-8032854.jpeg?auto=compress&cs=tinysrgb&w=700"></video>
   </div>
   <div class="hc">
@@ -243,7 +243,7 @@ body{top:0!important}#gt{display:none}font{background:none!important;box-shadow:
 {
 const P=(id,w)=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VID='assets/paraty-hd.mp4?v=9';
+const VID=document.createElement('video').canPlayType('video/mp4; codecs="hvc1"')?'assets/paraty-hdr.mp4?v=10':'assets/paraty-hd.mp4?v=10';
 
 /* ---------- conteúdo ---------- */
 const C={
