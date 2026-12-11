@@ -32,6 +32,14 @@ a{color:inherit}img{display:block;max-width:100%}
 :focus-visible{outline:3px solid var(--ochre);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+.langs{display:flex;gap:6px;align-items:center}
+.fl{display:inline-flex;padding:6px 3px;border:0;background:none;cursor:pointer;opacity:.72;transition:opacity .2s,transform .2s;min-height:32px;align-items:center}
+.fl svg{border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+.fl:hover,.fl.on{opacity:1;transform:translateY(-1px)}.fl.on svg{box-shadow:0 0 0 2px #fff,0 0 0 3.5px currentColor}
+iframe.skiptranslate,.goog-te-banner-frame,#goog-gt-tt,.goog-te-balloon-frame,.VIpgJd-ZVi9od-ORHb-OEVmcd,.VIpgJd-ZVi9od-aZ2wEe-wOHMyf{display:none!important}
+body{top:0!important}#gt{display:none}font{background:none!important;box-shadow:none!important}
+</style>
 </head>
 <body>
 
@@ -40,7 +48,7 @@ a{color:inherit}img{display:block;max-width:100%}
 .tb{background:var(--sea);color:#D8E6EA;font-size:13px}
 .tb .wrap{display:flex;justify-content:space-between;align-items:center;min-height:38px;gap:12px}
 .tb a{text-decoration:none;color:#fff}
-@media(max-width:640px){.tb span{display:none}.tb .wrap{justify-content:center}}
+@media(max-width:640px){.tb span{display:none}.tb .wrap{justify-content:space-between}}
 .hd{position:sticky;top:0;z-index:30;background:#fff;box-shadow:0 1px 0 var(--line)}
 .hd .wrap{display:flex;align-items:center;gap:24px;min-height:74px}
 .logo{display:flex;flex-direction:column;text-decoration:none;color:var(--sea);line-height:1}
@@ -57,9 +65,9 @@ a{color:inherit}img{display:block;max-width:100%}
 .burger{display:none}
 @media(max-width:1100px){.mn{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#fff;padding:8px 16px 24px;box-shadow:0 20px 30px rgba(0,0,0,.12);max-height:calc(100vh - 110px);overflow:auto}.mn.open{display:flex}.mn>li>a{padding:14px 4px;font-size:17px;border-bottom:1px solid var(--line)}.dd{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;padding:0 0 8px 12px;display:none}.mn>li.op .dd{display:block}.burger{display:inline-flex;margin-left:auto}.hd .acts{margin-left:0}}
 </style>
-<div class="tb"><div class="wrap"><span>Paraty · Costa Verde do Rio de Janeiro · Patrimônio Mundial da UNESCO</span><a href="https://www.instagram.com/visitparatyrj/">@visitparatyrj</a></div></div>
+<div class="tb"><div class="wrap"><div class="langs" aria-label="Idioma"><button class="fl" data-l="pt" title="Português" aria-label="Português" translate="no"><svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true"><rect width="24" height="16" fill="#009C3B"/><path d="M12 2.2 21.6 8 12 13.8 2.4 8z" fill="#FFDF00"/><circle cx="12" cy="8" r="3.4" fill="#002776"/><path d="M8.7 7.3c2.2-.5 4.6 0 6.6 1.2" stroke="#fff" stroke-width=".6" fill="none"/></svg></button><button class="fl" data-l="en" title="English" aria-label="English" translate="no"><svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true"><rect width="24" height="16" fill="#fff"/><path d="M0 0h24M0 2.46h24M0 4.92h24M0 7.38h24M0 9.84h24M0 12.3h24M0 14.76h24" stroke="#B22234" stroke-width="1.23" transform="translate(0 .62)"/><rect width="10.4" height="8.6" fill="#3C3B6E"/><g fill="#fff"><circle cx="2" cy="2" r=".45"/><circle cx="5" cy="2" r=".45"/><circle cx="8" cy="2" r=".45"/><circle cx="3.5" cy="4.3" r=".45"/><circle cx="6.5" cy="4.3" r=".45"/><circle cx="2" cy="6.6" r=".45"/><circle cx="5" cy="6.6" r=".45"/><circle cx="8" cy="6.6" r=".45"/></g></svg></button><button class="fl" data-l="es" title="Español" aria-label="Español" translate="no"><svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true"><rect width="24" height="16" fill="#AA151B"/><rect y="4" width="24" height="8" fill="#F1BF00"/></svg></button><button class="fl" data-l="fr" title="Français" aria-label="Français" translate="no"><svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true"><rect width="8" height="16" fill="#0055A4"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#EF4135"/></svg></button><button class="fl" data-l="de" title="Deutsch" aria-label="Deutsch" translate="no"><svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true"><rect width="24" height="5.34" fill="#000"/><rect y="5.33" width="24" height="5.34" fill="#DD0000"/><rect y="10.66" width="24" height="5.34" fill="#FFCE00"/></svg></button><button class="fl" data-l="zh-CN" title="中文" aria-label="中文" translate="no"><svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true"><rect width="24" height="16" fill="#DE2910"/><path d="m4.5 2 .9 2.6h2.7L5.9 6.2l.8 2.6-2.2-1.6-2.2 1.6.8-2.6L1 4.6h2.7z" fill="#FFDE00"/><g fill="#FFDE00"><circle cx="9" cy="1.8" r=".55"/><circle cx="10.4" cy="3.4" r=".55"/><circle cx="10.4" cy="5.6" r=".55"/><circle cx="9" cy="7.2" r=".55"/></g></svg></button></div><span>Paraty · Costa Verde do Rio de Janeiro · Patrimônio Mundial da UNESCO</span><a href="https://www.instagram.com/visitparatyrj/">@visitparatyrj</a></div></div>
 <header class="hd"><div class="wrap">
-  <a class="logo" href="#inicio"><b>VISITPARATY</b><small>PARATY · RIO DE JANEIRO</small></a>
+  <a class="logo" href="#inicio"><b translate="no">VISITPARATY</b><small>PARATY · RIO DE JANEIRO</small></a>
   <ul class="mn" id="mn"></ul>
   <button class="ic burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <div class="acts" style="display:flex;gap:8px"><button class="ic" id="snd" aria-pressed="false" aria-label="Ativar música"></button></div>
@@ -218,7 +226,7 @@ a{color:inherit}img{display:block;max-width:100%}
 <section class="ig"><div class="wrap"><h2>Acompanhe Paraty no Instagram</h2><a class="btn s" href="https://www.instagram.com/visitparatyrj/">Seguir @visitparatyrj</a></div></section>
 <footer class="ft"><div class="wrap">
   <div class="cols">
-    <div><a class="logo" href="#inicio" style="color:#fff"><b>VISITPARATY</b><small>PARATY · RIO DE JANEIRO</small></a><p style="margin:16px 0 0;max-width:34ch">O portal para descobrir, planejar e viver Paraty: história, natureza, cultura e gastronomia na Costa Verde.</p></div>
+    <div><a class="logo" href="#inicio" style="color:#fff"><b translate="no">VISITPARATY</b><small>PARATY · RIO DE JANEIRO</small></a><p style="margin:16px 0 0;max-width:34ch">O portal para descobrir, planejar e viver Paraty: história, natureza, cultura e gastronomia na Costa Verde.</p></div>
     <div><h4>A cidade</h4><div id="fA"></div></div>
     <div><h4>O que fazer</h4><div id="fB"></div></div>
     <div><h4>Planeje</h4><div id="fC"></div></div>
@@ -325,6 +333,14 @@ inv.onclick=()=>auto();
 setTimeout(auto,0);
 paint();route();
 }
+</script>
+<div id="gt"></div>
+<script>
+{const cur=(document.cookie.match(/googtrans=\/pt\/([^;]+)/)||[])[1]||'pt';
+document.documentElement.lang=cur==='pt'?'pt-BR':cur;
+document.querySelectorAll('.fl').forEach(b=>{b.classList.toggle('on',b.dataset.l===cur);b.addEventListener('click',()=>{const l=b.dataset.l,h=location.hostname;const exp=l==='pt'?'expires=Thu, 01 Jan 1970 00:00:00 GMT;':'';const v=l==='pt'?'':'/pt/'+l;document.cookie=`googtrans=${v};${exp}path=/`;document.cookie=`googtrans=${v};${exp}path=/;domain=${h}`;try{localStorage.setItem('vp-lang',l)}catch(e){}location.reload()})});
+window.gtInit=()=>{new google.translate.TranslateElement({pageLanguage:'pt',includedLanguages:'en,es,fr,de,zh-CN',autoDisplay:false},'gt')};
+if(cur!=='pt'){const s=document.createElement('script');s.src='https://translate.google.com/translate_a/element.js?cb=gtInit';document.head.appendChild(s)}}
 </script>
 </body>
 </html>
