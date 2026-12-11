@@ -96,7 +96,7 @@ body{top:0!important}#gt{display:none}font{background:none!important;box-shadow:
 <section class="hero" aria-label="Paraty">
   <div class="tri" aria-hidden="true">
     <video class="m1" muted loop playsinline webkit-playsinline preload="none" data-t="11.4" poster="https://images.pexels.com/photos/31486268/pexels-photo-31486268.jpeg?auto=compress&cs=tinysrgb&w=700"></video>
-    <video class="m2" muted loop playsinline webkit-playsinline autoplay preload="auto" data-t="0" poster="assets/paraty-capa.jpg"><source media="(max-width:760px)" src="assets/paraty-432.mp4" type="video/mp4"><source src="assets/paraty-540.mp4" type="video/mp4"></video>
+    <video class="m2" muted loop playsinline webkit-playsinline autoplay preload="auto" data-t="0" poster="assets/paraty-capa.jpg?v=4"><source media="(max-width:760px)" src="assets/paraty-540.mp4?v=4" type="video/mp4"><source src="assets/paraty-720.mp4?v=4" type="video/mp4"></video>
     <video class="m3" muted loop playsinline webkit-playsinline preload="none" data-t="22.8" poster="https://images.pexels.com/photos/8032854/pexels-photo-8032854.jpeg?auto=compress&cs=tinysrgb&w=700"></video>
   </div>
   <div class="hc">
@@ -227,7 +227,7 @@ body{top:0!important}#gt{display:none}font{background:none!important;box-shadow:
     <div><span class="lbl">Planeje</span><div id="ftB"></div></div>
     <div><span class="lbl">VISITPARATY</span><a href="https://www.instagram.com/visitparatyrj/">Concierge</a><a href="https://www.instagram.com/visitparatyrj/">Parcerias</a><a href="https://www.instagram.com/visitparatyrj/">Imprensa</a></div>
   </div>
-  <p class="cr">Vídeo de abertura: montagem com reels de Paraty. Fotografias via Pexels: Gilberto Olimpio, Gabriel Zachi, Jerson Martins, Kaio Fonseca Mazão, Carolina Ferreira, Andre Manuel, Gezer Amorim, Wallaf De Freitas, Igor Sanches, Lucas Alcântara, Fernando B M, Anderson Alves, Ruca Souza, Fritz CAT, Patrick Tufaniuk, Renata Moraes, Rafael Rodrigues. Trilha: “Bossa Nova Instrumental 02”, alanajordan (Pixabay). © VISITPARATY · Paraty, Rio de Janeiro.</p>
+  <p class="cr">Vídeo de abertura: montagem com reels de Paraty. Fotografias via Pexels: Gilberto Olimpio, Gabriel Zachi, Jerson Martins, Kaio Fonseca Mazão, Carolina Ferreira, Andre Manuel, Gezer Amorim, Wallaf De Freitas, Igor Sanches, Lucas Alcântara, Fernando B M, Anderson Alves, Ruca Souza, Fritz CAT, Patrick Tufaniuk, Renata Moraes, Rafael Rodrigues. Trilha: “Bossa Nova Jazz”, HitsLab (Pixabay). © VISITPARATY · Paraty, Rio de Janeiro.</p>
 </div></footer>
 
 <style>
@@ -243,7 +243,7 @@ body{top:0!important}#gt{display:none}font{background:none!important;box-shadow:
 {
 const P=(id,w)=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VID='assets/paraty-540.mp4';
+const VID='assets/paraty-720.mp4?v=4';
 
 /* ---------- conteúdo ---------- */
 const C={
@@ -323,8 +323,8 @@ $('#openMenu').onclick=()=>{ov.classList.add('open');ov.setAttribute('aria-hidde
 $('#closeMenu').onclick=()=>closeMenu();addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('open'))closeMenu()});
 $$('#ovNav a').forEach(a=>a.addEventListener('click',()=>closeMenu(false)));
 
-/* ---------- trilha sonora: "Bossa Nova Instrumental 02" (alanajordan, Pixabay Content License) ---------- */
-const MUSIC='https://cdn.pixabay.com/download/audio/2025/08/14/audio_e954117cd4.mp3';
+/* ---------- trilha sonora: "Bossa Nova Jazz" (HitsLab, Pixabay Content License) ---------- */
+const MUSIC='https://cdn.pixabay.com/download/audio/2026/11/16/audio_45999a68e8.mp3';
 let au,on=false,fade;
 function ramp(to,ms){clearInterval(fade);const from=au.volume,t0=performance.now();fade=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);au.volume=from+(to-from)*k;if(k>=1){clearInterval(fade);if(to===0)au.pause()}},40)}
 function startAudio(){if(!au){au=new Audio(MUSIC);au.loop=true;au.preload='auto';au.volume=0}au.volume=0;const p=au.play();if(p)p.catch(()=>{on=false;paint()});ramp(.7,1800)}
